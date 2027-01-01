@@ -36,6 +36,7 @@ html, body {
 .topbar .accent { color: #ffd08a; }
 
 .topbar-controls { display: flex; gap: 0.5rem; }
+.topbar-controls .pill-button { white-space: nowrap; }
 
 .pill-button {
   border: none;
@@ -189,7 +190,15 @@ model-viewer {
   font-size: 0.85rem;
   display: flex;
   gap: 1rem;
+  width: max-content;
+  max-width: 94%;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 420px) {
+  .topbar { padding: 0.5rem 0.7rem; }
+  .topbar h1 { font-size: 0.92rem; }
+  .pill-button { padding: 0.4rem 0.65rem; font-size: 0.74rem; }
 }
 
 .footer {

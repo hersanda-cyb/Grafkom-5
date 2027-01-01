@@ -32,16 +32,16 @@
         shadow-intensity="1"
         exposure="1.0"
         environment-image="neutral"
-        camera-orbit="35deg 75deg 1.2m"
+        camera-orbit="35deg 75deg 105%"
         min-camera-orbit="auto 20deg auto"
         max-camera-orbit="auto 100deg auto"
-        field-of-view="30deg">
+        field-of-view="auto">
 
       <div class="poster" slot="poster">
-        <p>Loading the temple model&hellip;</p>
+        <p data-i18n="loading">Loading the temple model&hellip;</p>
       </div>
 
-      <button slot="ar-button" id="ar-button" class="pill-button ar-button">
+      <button slot="ar-button" id="ar-button" class="pill-button ar-button" data-i18n="ar">
         View in your space (AR)
       </button>
 
@@ -60,13 +60,13 @@
     </aside>
 
     <div id="quiz-banner" class="quiz-banner" hidden>
-      <span id="quiz-prompt">Tap the part named: <strong id="quiz-target"></strong></span>
+      <span id="quiz-prompt"><span data-i18n="quizPrompt">Tap the part named:</span> <strong id="quiz-target"></strong></span>
       <span id="quiz-score"></span>
     </div>
   </main>
 
   <footer class="footer">
-    <p>
+    <p data-i18n="footer">
       Module 5 -- Grafika Komputer / Computer Graphics, S1 Informatika, UM Surabaya.
       Model: Module 3 low-poly temple (<code>pusaka_model.obj</code>, 180 triangles) with
       procedural sandstone texture (<code>relief.ppm</code>), converted to GLB + USDZ by

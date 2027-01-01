@@ -100,6 +100,7 @@ def main():
         page.click("button[slot='hotspot-stupa']")
         page.wait_for_timeout(300)
         title = page.inner_text("#info-title")
+        page.screenshot(path=os.path.join(SCREENSHOT_DIR, "m5_ar_infopanel_en.png"))
         check(f"clicking a hotspot opens the info panel (title='{title}')",
               not page.evaluate("document.getElementById('info-panel').hidden") and len(title) > 0)
 
@@ -130,6 +131,8 @@ def main():
         check("sources heading is localised to Indonesian ('Sumber')",
               page.evaluate("document.getElementById('info-sources-heading').textContent") == "Sumber")
 
+        page.screenshot(path=os.path.join(SCREENSHOT_DIR, "m5_ar_infopanel_id.png"))
+
         # E: every hotspot must render at least one https source link
         per_hotspot = {}
         for hid in ["base", "body", "roof", "stupa", "perwara"]:
@@ -159,6 +162,26 @@ def main():
         quiz_target = page.inner_text("#quiz-target")
         check(f"quiz mode picks a target ('{quiz_target}')",
               not page.evaluate("document.getElementById('quiz-banner').hidden") and len(quiz_target) > 0)
+
+        check("quiz prompt is in Indonesian after the language toggle",
+              page.inner_text("#quiz-prompt").startswith("Ketuk bagian bernama:"))
+        page.screenshot(path=os.path.join(SCREENSHOT_DIR, "m5_ar_quizmode.png"))
+
+        # A wrong answer must keep the same target, a right one must change it.
+        ids = ["base", "body", "roof", "stupa", "perwara"]
+        names = page.evaluate("""
+            async () => Object.fromEntries((await (await fetch('assets/hotspots.json')).json())
+                .hotspots.map((h) => [h.name_id, h.id]))
+        """)
+        target_id = names[quiz_target]
+        press = "(id) => document.querySelector(`button[slot='hotspot-${id}']`).click()"
+        page.evaluate(press, next(i for i in ids if i != target_id))
+        after_wrong = (page.inner_text("#quiz-target"), page.inner_text("#quiz-score"))
+        page.evaluate(press, target_id)
+        after_right = (page.inner_text("#quiz-target"), page.inner_text("#quiz-score"))
+        check(f"quiz keeps the target after a wrong answer {after_wrong}", after_wrong == (quiz_target, "0/1"))
+        check(f"quiz moves on after a right answer {after_right}",
+              after_right[0] != quiz_target and after_right[1] == "1/2")
 
         check("no uncaught JS errors on the page", len(page_errors) == 0)
 
