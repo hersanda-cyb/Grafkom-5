@@ -1,8 +1,12 @@
-# Module 5 Analysis Report Draft (A1–A5)
+# Laporan Analisis Modul 5 (A1–A5)
+
+**Nama:** Hersanda Muhammad Alfarizi  
+**Mata kuliah:** Grafika Komputer (`25MP7716G030`), S1 Informatika, UM Surabaya
 
 > Laporan analisis praktikum Modul 5 — Pusaka3D AR Explainer. Semua angka di
 > dokumen ini berasal dari eksekusi nyata di repo ini pada 2026-12-18
-> (macOS Apple Silicon, Python 3.11.0, NumPy 1.26.4). Batasan pengujian
+> (macOS Apple Silicon, Python 3.11.0, NumPy 1.26.4). Uji sembilan sudut di A3
+> dan perbaikan aplikasi AR ditambahkan pada 2027-01-02. Batasan pengujian
 > perangkat fisik dicatat jujur di A4: iPhone sudah diuji lewat Safari →
 > AR Quick Look (model dan versi iOS tidak tercatat), Android belum diuji,
 > dan halaman GitHub Pages final belum diuji di perangkat fisik.
@@ -153,7 +157,7 @@ held-out yang sama, `190.0°`.
 | BUGGY | 2 view `[0, 20]°` | 0.14053 | 0.00866 | 21.03 dB | 9.30 dB |
 | FIXED | 8 view `[0, 45, ..., 315]°` | 0.13714 | 0.01214 | 19.49 dB | 12.02 dB |
 
-- Selisih novel-view PSNR: **+2.71 dB** (`12.02 - 9.30`), lolos syarat
+- Selisih novel-view PSNR di `190°`: **+2.71 dB** (`12.02 - 9.30`), lolos syarat
   `> 1.0 dB` di `tests.py`.
 - Gambar: `docs/figures/bug_novel_{target,buggy,fixed}.png`.
 
@@ -167,7 +171,37 @@ densitas di kedalaman yang salah untuk sekadar cocok dengan dua gambar
 latih. Delapan view yang tersebar mengelilingi objek memberi kendala dari
 banyak arah sehingga generalisasi ke `190°` membaik.
 
-**Catatan iterasi desain (dari README):** percobaan pertama memakai sudut
+### Uji tambahan: sembilan sudut (`python3 experiment_view_angles.py`)
+
+Satu sudut uji belum cukup, apalagi README mencatat sudut `22.5°` sempat membalik
+kesimpulan. Karena itu kedua model diuji lagi di sembilan sudut, ditambah
+pembanding paling sederhana: gambar putih polos.
+
+| Sudut | 2 view | 8 view | Putih polos |
+|---|---|---|---|
+| 22.5 | 15.79 dB | 14.11 dB | 9.56 dB |
+| 67.5 | 10.55 dB | 14.11 dB | 9.56 dB |
+| 112.5 | 9.13 dB | 14.11 dB | 9.56 dB |
+| 157.5 | 9.29 dB | 14.11 dB | 9.56 dB |
+| 190 | 9.30 dB | 12.02 dB | 9.62 dB |
+| 202.5 | 9.53 dB | 14.11 dB | 9.56 dB |
+| 247.5 | 9.28 dB | 14.11 dB | 9.56 dB |
+| 292.5 | 9.64 dB | 14.11 dB | 9.56 dB |
+| 337.5 | 10.42 dB | 14.11 dB | 9.56 dB |
+| **Rata-rata** | **10.33 dB** | **13.88 dB** | **9.57 dB** |
+
+![PSNR tiap sudut](figures/view_angles.png)
+
+- Model 8 view lebih baik di **8 dari 9 sudut**, rata-rata **+3.55 dB**.
+- Satu-satunya pengecualian `22.5°`, yang hanya berjarak `2.5°` dari view latih
+  `20°`. Ini mengonfirmasi alasan sudut uji dipindah.
+- Di lima sudut (`112.5°` sampai `247.5°`), model 2 view lebih buruk daripada
+  gambar putih polos. Jadi di sisi belakang ia tidak sekadar kurang tajam, tetapi
+  tidak menebak apa pun yang berguna.
+- Beberapa sudut bernilai hampir sama karena candinya simetris, jadi sembilan
+  sudut ini bukan sembilan bukti yang sepenuhnya terpisah.
+
+**Catatan iterasi desain:** percobaan pertama memakai sudut
 novel `22.5°` untuk kedua model dan justru membuat model 2-view lebih unggul
 karena `22.5°` hanya `2.5°` dari view latih `20°`. Sudut evaluasi lalu
 dipindah ke `190°` yang jauh dari klaster 2-view. Ini contoh penting bahwa
@@ -219,20 +253,22 @@ menyembunyikan daftar sumber.
 
 ### Verifikasi otomatis
 
-- `python3 ar_app/verify_ar_app.py http://localhost:8743`: **17 ok** di
+- `python3 ar_app/verify_ar_app.py http://localhost:8743`: **20 ok** di
   Chromium headless (`--use-gl=swiftshader`). Mencakup model load/render ke
   canvas WebGL, 5 hotspot terinjeksi, tombol AR, `ios-src` + fetch USDZ 200 +
   magic bytes ZIP, panel info + 3 link sumber, lokalisasi `Sources`/`Sumber`,
   refresh panel saat ganti bahasa, semua 5 hotspot punya ≥1 link https, mode
-  kuis memilih target, dan 0 error JS.
+  kuis memilih target, target tetap saat jawaban salah dan berganti saat benar,
+  dan 0 error JS.
 - `python3 tests.py`: **67 ok**, termasuk verifikasi aset GLB/USDZ, jarak
   hotspot, sumber per hotspot, dan validator bagian Provenance README.
-- Situs live: `https://farisalfarizi001.github.io/Grafkom-5/` (GitHub Pages
-  dari folder `ar_app/`), `verify_ar_app.py` terhadap URL live: **17 ok**.
+- Situs live: `https://hersanda-cyb.github.io/Grafkom-5/` (GitHub Pages
+  dari folder `ar_app/`), `verify_ar_app.py` terhadap URL live: **17 ok** pada
+  2026-12-18, sebelum tiga pengecekan kuis ditambahkan dan alamat situs berubah.
 
 ### Uji perangkat fisik
 
-- **iPhone — sudah diuji 2026-12-18** oleh pengguna lewat Safari → AR Quick
+- **iPhone — sudah saya uji 2026-12-18** lewat Safari → AR Quick
   Look, memakai `ios-src` `.usdz` melalui URL HTTPS publik. Candi berhasil
   ditempatkan di lantai dengan skala tetap ~46 cm. Model iPhone dan versi
   iOS **tidak tercatat** di repo. Hotspot HTML tidak tampil di dalam Quick
@@ -274,8 +310,8 @@ end-to-end sampai tahap handoff AR.
 | Pemeriksaan | Perintah | Hasil |
 |---|---|---|
 | Tes utama | `python3 tests.py` | `ALL CHECKS PASSED (67 ok)` |
-| Verifikasi app (lokal) | `python3 ar_app/verify_ar_app.py` | `ALL CHECKS PASSED (17 ok)` |
-| Verifikasi app (live) | `python3 ar_app/verify_ar_app.py https://farisalfarizi001.github.io/Grafkom-5` | `ALL CHECKS PASSED (17 ok)` |
+| Verifikasi app (lokal) | `python3 ar_app/verify_ar_app.py` | `ALL CHECKS PASSED (20 ok)` |
+| Verifikasi app (live) | `python3 ar_app/verify_ar_app.py https://hersanda-cyb.github.io/Grafkom-5` | `17 ok` pada 2026-12-18 |
 | Build aset AR | `python3 ar_app/make_model_glb.py` | GLB + USDZ byte-identik tiap rebuild |
 | Eksperimen sigma | `python3 experiment_sigma_init.py` | tabel + `docs/figures/sigma_init_sweep.png` |
 | E1/E2 | `python3 ray_generator.py` / `volume_render.py` | output di `docs/lab2_e1_e2_output.txt` |
@@ -286,7 +322,6 @@ Detail lingkungan, versi paket, dan batasan ada di `docs/toolchain.md` dan
 ### Refleksi etika (ArtStation 2022 & Nefertiti 2016/2019)
 
 - **ArtStation (Desember 2022).** Gelombang protes seniman
-
   menolak gambar hasil AI yang membanjiri platform, dipicu logo "No to AI
   generated images". Epic Games/ArtStation menolak melarang karya AI, tetapi
   kemudian mengumumkan mekanisme tag `NoAI` (per karya atau seluruh portfolio)
@@ -312,7 +347,7 @@ Detail lingkungan, versi paket, dan batasan ada di `docs/toolchain.md` dan
   [Hyperallergic, 19 Feb 2016](https://hyperallergic.com/277005/artists-covertly-scan-bust-of-nefertiti-and-release-the-data-for-free-online/),
   [Slate, Nov 2019](https://slate.com/technology/2019/11/nefertiti-bust-neues-museum-3d-printing.html).
   *Pelajaran untuk proyek ini:* kebenaran asal-usul dan izin aset harus
-  dicatat terbuka. Karena itu README punya tabel **Provenance & sources**
+  dicatat terbuka. Karena itu README punya tabel **Provenance**
   (model & tekstur = own work Modul 3; tidak ada mesh/foto eksternal), setiap
   hotspot mencantumkan sumber yang bisa diklik, klaim yang tidak bersumber
   spesifik didaftar terpisah, dan `tests.py` gagal bila bagian Provenance

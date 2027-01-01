@@ -44,6 +44,36 @@ daripada FIXED (`19.49 dB`), tetapi novel-view PSNR di `190°` jatuh ke
    segala arah, solusi yang hanya cocok dari satu sisi tidak lagi cukup,
    sehingga generalisasi ke `190°` naik `+2.71 dB`.
 
+## Uji tambahan: sembilan sudut (`python3 experiment_view_angles.py`)
+
+Satu sudut uji belum cukup, apalagi README mencatat sudut `22.5°` sempat membalik
+kesimpulan. Karena itu kedua model diuji lagi di sembilan sudut, ditambah
+pembanding paling sederhana: gambar putih polos.
+
+| Sudut | 2 view | 8 view | Putih polos |
+|---|---|---|---|
+| 22.5 | 15.79 dB | 14.11 dB | 9.56 dB |
+| 67.5 | 10.55 dB | 14.11 dB | 9.56 dB |
+| 112.5 | 9.13 dB | 14.11 dB | 9.56 dB |
+| 157.5 | 9.29 dB | 14.11 dB | 9.56 dB |
+| 190 | 9.30 dB | 12.02 dB | 9.62 dB |
+| 202.5 | 9.53 dB | 14.11 dB | 9.56 dB |
+| 247.5 | 9.28 dB | 14.11 dB | 9.56 dB |
+| 292.5 | 9.64 dB | 14.11 dB | 9.56 dB |
+| 337.5 | 10.42 dB | 14.11 dB | 9.56 dB |
+| **Rata-rata** | **10.33 dB** | **13.88 dB** | **9.57 dB** |
+
+![PSNR tiap sudut](figures/view_angles.png)
+
+- Model 8 view lebih baik di **8 dari 9 sudut**, rata-rata **+3.55 dB**.
+- Satu-satunya pengecualian `22.5°`, yang hanya berjarak `2.5°` dari view latih
+  `20°`. Ini mengonfirmasi alasan sudut uji dipindah.
+- Di lima sudut (`112.5°` sampai `247.5°`), model 2 view lebih buruk daripada
+  gambar putih polos. Jadi di sisi belakang ia tidak sekadar kurang tajam, tetapi
+  tidak menebak apa pun yang berguna.
+- Beberapa sudut bernilai hampir sama karena candinya simetris, jadi sembilan
+  sudut ini bukan sembilan bukti yang sepenuhnya terpisah.
+
 ## Catatan iterasi desain
 
 Percobaan pertama memakai sudut novel `22.5°` untuk kedua model dan hasilnya
@@ -56,7 +86,7 @@ uji dapat membalik kesimpulan diagnose-and-fix.
 ## Keterbatasan
 
 - Toy-scale: grid `12³` dengan nearest-voxel lookup, gambar `20×16 px`.
-- Hanya satu scene sintetik dan satu seed; angka PSNR absolut tidak
+- Hanya satu scene sintetik dan satu seed di tabel utama; angka PSNR absolut tidak
   merepresentasikan NeRF fotorealistis.
 - Scene NeRF di repo ini hanya berisi 4 tingkat candi (`_TIERS`), tidak
   memuat candi perwara; jadi tidak ada analisis visibilitas perwara di sini.
