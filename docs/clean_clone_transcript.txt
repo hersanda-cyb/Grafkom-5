@@ -1,3 +1,6 @@
+Catatan 2027-01-02: rekaman asli 2026-12-18. Akun GitHub sudah berganti nama
+menjadi hersanda-cyb, dan kode commit berubah karena nama pembuat commit dibetulkan.
+
 Clean-clone reproduction transcript
 ===================================
 Date        : 2026-12-18

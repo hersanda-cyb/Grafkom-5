@@ -14,10 +14,11 @@ perintah.
 **Tidak perlu install atau terminal** — semua aset AR sudah ter-build dan
 sudah live di GitHub Pages:
 
-### **https://farisalfarizi001.github.io/Grafkom-5/**
+### **https://hersanda-cyb.github.io/Grafkom-5/**
 
-Atau di laptop: scan QR di `~/Desktop/qr_ar_pages.png` (mengarah ke URL live
-yang sama).
+Atau scan QR ini dari HP:
+
+<img src="docs/figures/qr_demo.png" width="180">
 
 | Mau demo di | Langkah |
 |---|---|
@@ -34,7 +35,7 @@ ganti bahasa `EN / ID` (panel yang terbuka ikut berubah), lalu nyalakan
 ### Kalau mau running lokal di laptop
 
 ```bash
-cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module5/ar_app"
+cd ar_app
 python3 serve.py
 ```
 
@@ -51,18 +52,18 @@ lalu buka `http://localhost:8755/index.html`.
 ### Cek cepat dari terminal (opsional)
 
 ```bash
-cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module5"
+cd Grafkom-5        # folder utama repo
 
 python3 tests.py                        # -> ALL CHECKS PASSED (67 ok)
 
 # verifikasi app via Playwright (server lokal harus jalan di 8743)
-python3 ar_app/verify_ar_app.py http://localhost:8743   # -> 17 ok
+python3 ar_app/verify_ar_app.py http://localhost:8743   # -> 20 ok
 
 python3 experiment_sigma_init.py        # eksperimen G (sigma_raw sweep)
 python3 ar_app/make_model_glb.py        # rebuild GLB + USDZ + hotspots.json
 ```
 
-Di mesin ini dependency sudah terpasang. Untuk mesin baru:
+Pasang dependency dulu:
 `python3 -m pip install -r requirements.txt` (tambahan
 `requirements-dev.txt` + `python3 -m playwright install chromium` kalau mau
 menjalankan `verify_ar_app.py`).
@@ -88,7 +89,7 @@ menjalankan `verify_ar_app.py`).
 Semua perintah Python dijalankan dari **root folder `Module5`**:
 
 ```bash
-cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module5"
+cd Grafkom-5        # folder utama repo
 ```
 
 | Yang ingin dijalankan | Perintah singkat | Hasil yang diharapkan |
@@ -102,14 +103,14 @@ cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module5"
 | Eksperimen sigma_raw (G) | `python3 experiment_sigma_init.py` | tabel sweep + `docs/figures/sigma_init_sweep.png` (~29 dtk) |
 | Build model AR (GLB + USDZ + hotspot) | `python3 ar_app/make_model_glb.py` | `.glb` 51.5 KB (bertekstur), `.usdz` 67.5 KB, 5 hotspot + 3 sumber masing-masing |
 | Jalankan AR app lokal | `cd ar_app && python3 serve.py` | `http://localhost:8743/index.html` |
-| Verifikasi otomatis (Playwright) | `python3 ar_app/verify_ar_app.py` | `ALL CHECKS PASSED (17 ok)` |
-| Deploy publik (HTTPS) | push ke `main` | `https://farisalfarizi001.github.io/Grafkom-5/` |
+| Verifikasi otomatis (Playwright) | `python3 ar_app/verify_ar_app.py` | `ALL CHECKS PASSED (20 ok)` |
+| Deploy publik (HTTPS) | push ke `main` | `https://hersanda-cyb.github.io/Grafkom-5/` |
 
 > **Penting:** AR app **tidak bisa** dibuka lewat double-click `index.html`
 > (`file://`). `fetch("assets/hotspots.json")` diblokir CORS, jadi harus lewat
 > server HTTP (`serve.py`) atau GitHub Pages.
 
-> **Laporan & bukti (F):** lihat `docs/REPORT_DRAFT.md` (A1–A5),
+> **Laporan & bukti (F):** lihat `docs/LAPORAN_MODUL5.md` (A1–A5),
 > `docs/baseline_starter.md`, `docs/diagnose_and_fix.md`,
 > `docs/sigma_init_sweep.md`, `docs/toolchain.md`, `docs/viva_cheatsheet.md`,
 > `docs/lab2_e1_e2_output.txt`, `docs/hotspot_notes.md`,
@@ -152,8 +153,8 @@ python3 -m playwright install chromium        # ~100 MB
 
 ### 2.3 Git (khusus deploy)
 
-Git + akses push ke `git@github.com:farisalfarizi001/Grafkom-5.git`
-(SSH key sudah terpasang di mesin ini).
+Git + akses push ke `git@github.com:hersanda-cyb/Grafkom-5.git`
+dari komputer yang dipakai.
 
 ---
 
@@ -168,10 +169,11 @@ Module5/
 ├── fit_nerf_toy.py           # training + PSNR train/novel + PPM pembanding
 ├── nerf_bug.py               # 2 view vs 8 view (diagnose-and-fix)
 ├── experiment_sigma_init.py  # G: sweep sigma_raw init (-5, -2, 0, +2)
+├── experiment_view_angles.py # 2 view vs 8 view di 9 sudut
 ├── tests.py                  # 67 pemeriksaan (NeRF + aset AR + sumber + provenance)
 ├── requirements.txt          # dependency runtime
 ├── requirements-dev.txt      # dependency verifikasi (Playwright)
-├── README.md                 # dokumentasi utama + tabel Verified
+├── README.md                 # ringkasan proyek
 ├── PANDUAN_RUNNING.md        # file ini
 ├── data/pusaka_capture/      # poses.json + view_000..315.ppm (8 file)
 ├── docs/                     # laporan A1–A5, baseline, eksperimen, toolchain, viva
@@ -183,7 +185,7 @@ Module5/
     ├── app.js                # hotspot, quiz, toggle EN/ID
     ├── style.css
     ├── serve.py              # HTTP server + MIME AR yang benar
-    ├── verify_ar_app.py      # cek otomatis via Playwright (17 ok)
+    ├── verify_ar_app.py      # cek otomatis via Playwright (20 ok)
     ├── make_model_glb.py     # AKTIF: OBJ+PPM Modul 3 -> GLB + USDZ + hotspots.json (+ sumber)
     ├── make_temple_glb.py    # fallback prosedural 6 kotak (starter)
     ├── source_assets/        # pusaka_model.obj, relief.ppm, relief.png
@@ -353,7 +355,7 @@ python3 serve.py                 # default port 8743
 Terminal menampilkan:
 
 ```text
-Serving /Users/.../Module5/ar_app
+Serving .../Grafkom-5/ar_app
   desktop : http://localhost:8743/index.html
   phone   : http://192.168.x.x:8743/index.html   <- same Wi-Fi, open in Safari/Chrome
 Press Ctrl-C to stop.
@@ -389,7 +391,7 @@ cd ar_app
 python3 verify_ar_app.py         # default http://localhost:8743
 ```
 
-Output yang diharapkan (17 ok):
+Output yang diharapkan (20 ok):
 
 ```text
 [ok] model-viewer element exists
@@ -408,9 +410,12 @@ Output yang diharapkan (17 ok):
 [ok] sources heading is localised to Indonesian ('Sumber')
 [ok] every hotspot shows >= 1 https source link (5/5)
 [ok] quiz mode picks a target (...)
+[ok] quiz prompt is in Indonesian after the language toggle
+[ok] quiz keeps the target after a wrong answer (...)
+[ok] quiz moves on after a right answer (...)
 [ok] no uncaught JS errors on the page
 
-ALL CHECKS PASSED (17 ok)
+ALL CHECKS PASSED (20 ok)
 ```
 
 Script juga menimpa file di `ar_app/screenshots/`.
@@ -419,24 +424,24 @@ Script juga menimpa file di `ar_app/screenshots/`.
 
 ## 7. Deploy ke GitHub Pages (supaya bisa dibuka dari HP mana pun)
 
-Repo: `git@github.com:farisalfarizi001/Grafkom-5.git`
+Repo: `git@github.com:hersanda-cyb/Grafkom-5.git`
 Workflow: `.github/workflows/pages.yml` (otomatis saat push ke `main`,
 meng-upload folder `ar_app/` sebagai root situs).
 
 ### 7.1 Sekali saja: aktifkan Pages
 
-1. Buka https://github.com/farisalfarizi001/Grafkom-5/settings/pages
+1. Buka https://github.com/hersanda-cyb/Grafkom-5/settings/pages
 2. **Build and deployment → Source** → pilih **GitHub Actions**.
 3. (Kalau muncul tombol **Save**, klik Save.)
 
 Status sekarang: **AKTIF** (sejak 2026-12-18). Source sudah diset ke
-GitHub Actions, workflow `2e418a4` sukses, dan situs live di
-`https://farisalfarizi001.github.io/Grafkom-5/` (diverifikasi 17 ok).
+GitHub Actions, workflow `cd4886f` sukses, dan situs live di
+`https://hersanda-cyb.github.io/Grafkom-5/` (diverifikasi 20 ok).
 
 ### 7.2 Push perubahan
 
 ```bash
-cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module5"
+cd Grafkom-5        # folder utama repo
 git status
 git add -A
 git commit -m "pesan perubahan"
@@ -445,18 +450,18 @@ git push
 
 ### 7.3 Pantau deploy
 
-https://github.com/farisalfarizi001/Grafkom-5/actions
+https://github.com/hersanda-cyb/Grafkom-5/actions
 
 - Workflow: **Deploy AR App to GitHub Pages**.
 - Sukses = semua step hijau: `Setup Pages` → `Upload artifact` ≈ →
   `Deploy to GitHub Pages`.
-- URL situs: **https://farisalfarizi001.github.io/Grafkom-5/**
+- URL situs: **https://hersanda-cyb.github.io/Grafkom-5/**
   (juga tampil di banner Settings → Pages dan di job `deploy`).
 
 Cek cepat dari terminal:
 
 ```bash
-curl -sI https://farisalfarizi001.github.io/Grafkom-5/ | head -1
+curl -sI https://hersanda-cyb.github.io/Grafkom-5/ | head -1
 # HTTP/2 200
 ```
 
@@ -471,7 +476,7 @@ curl -sI https://farisalfarizi001.github.io/Grafkom-5/ | head -1
 | Halaman blank / hotspot tidak muncul, console `fetch` error | dibuka via `file://` | jalankan `serve.py` dan buka `http://localhost:8743` |
 | Tombol AR tidak muncul di iPhone | buka lewat `http.server` biasa (MIME salah), atau tidak lewat Safari | pakai `serve.py` / GitHub Pages, buka di Safari |
 | Tombol AR tidak muncul di desktop | normal — desktop tidak punya AR viewer | wajar; tes di HP |
-| Hotspot tidak muncul saat kamera AR terbuka | batasan AR Quick Look / Scene Viewer (hanya render model native) | bukan bug; lihat README "Known limitations" |
+| Hotspot tidak muncul saat kamera AR terbuka | batasan AR Quick Look / Scene Viewer (hanya render model native) | bukan bug; lihat bagian Keterbatasan di README |
 | Halaman `.github.io` → 404 | Pages belum aktif atau deploy belum selesai | cek Settings → Pages dan tab Actions |
 | Workflow gagal di `Setup Pages` | Pages belum di-set ke GitHub Actions | Settings → Pages → Source → GitHub Actions → push lagi |
 | `compress_type` / USDZ ditolak Quick Look | file di-zip ulang manual | selalu generate lewat `python3 ar_app/make_model_glb.py` |
@@ -482,17 +487,18 @@ curl -sI https://farisalfarizi001.github.io/Grafkom-5/ | head -1
 ## 9. Urutan verifikasi penuh (dari nol)
 
 ```bash
-cd "/Users/hersanda/SEMESTER 5/GRAFIKA KOMPUTER/Module5"
+cd Grafkom-5        # folder utama repo
 python3 -m pip install -r requirements.txt
 python3 ray_generator.py
 python3 volume_render.py
 python3 capture.py
 python3 fit_nerf_toy.py
 python3 nerf_bug.py
+python3 experiment_view_angles.py
 python3 tests.py                       # -> ALL CHECKS PASSED (67 ok)
 python3 ar_app/make_model_glb.py       # -> .glb + .usdz + hotspots.json (model Modul 3)
 cd ar_app && python3 serve.py &        # server lokal
-python3 verify_ar_app.py               # -> ALL CHECKS PASSED (17 ok)
+python3 verify_ar_app.py               # -> ALL CHECKS PASSED (20 ok)
 ```
 
 Setelah itu: buka URL GitHub Pages di iPhone (Safari) / Android (Chrome) dan

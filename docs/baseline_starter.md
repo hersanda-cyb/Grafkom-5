@@ -2,7 +2,7 @@
 
 Dicatat pada 2026-12-18 di macOS (Apple Silicon), Python 3.11.0, NumPy 1.26.4.
 Script inti NeRF (`nerf_toy.py`, `capture.py`, `fit_nerf_toy.py`, `nerf_bug.py`)
-tidak berubah sejak commit awal `8a2de47`; angka di bawah adalah output aktual
+tidak berubah sejak commit awal `99d054d`; angka di bawah adalah output aktual
 saat dijalankan ulang di host ini.
 
 ## 1. `fit_nerf_toy.py` — 12³ VoxelGrid, 8 view, 20×16 px, 32 sampel/sinar, lr=100.0, 800 iterasi, seed=0

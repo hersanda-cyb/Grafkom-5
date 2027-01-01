@@ -61,7 +61,7 @@ dari repo ini.
   tetap tampil tetapi hotspot, dwibahasa, kuis, dan atribusi hilang.
 
 - **`ar_app/verify_ar_app.py`** — verifikasi end-to-end Playwright/Chromium
-  headless: 17 `ok`. Mencakup WebGL canvas, 5 hotspot, tombol AR, `ios-src`
+  headless: 20 `ok`. Mencakup WebGL canvas, 5 hotspot, tombol AR, `ios-src`
   USDZ (HTTP 200 + magic ZIP), panel info + 3 link sumber, lokalisasi
   `Sumber`, refresh panel saat ganti bahasa, semua hotspot punya link https,
   kuis, 0 error JS. Tidak menguji handoff AR ke aplikasi native HP.
