@@ -3,7 +3,7 @@
 This is *not* a substitute for testing the actual AR session (WebXR /
 Android Scene Viewer / iOS Quick Look) on a real phone -- that handoff to
 the OS-level AR viewer cannot be driven from a headless browser and must be
-checked on real hardware (see README.md "Known deviations"). What this
+checked on real hardware (see docs/catatan_teknis.md "Known deviations"). What this
 script *does* verify, in a real Chromium engine via Playwright, is
 everything up to that handoff: the page loads, <model-viewer> parses and
 renders the GLB (a real WebGL canvas, not a stub), all hotspots from
@@ -189,7 +189,7 @@ def main():
 
     print(f"\nALL CHECKS PASSED ({_checks} ok)")
     print("NOTE: this verifies everything up to the AR launch. The actual WebXR/"
-          "Scene Viewer/Quick Look handoff needs a real phone -- see README.md.")
+          "Scene Viewer/Quick Look handoff needs a real phone -- see docs/catatan_teknis.md.")
 
 
 if __name__ == "__main__":

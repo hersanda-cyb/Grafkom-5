@@ -12,6 +12,6 @@ matplotlib>=3.7          # experiment_sigma_init.py + ../../figures/make_figures
 #   python -m playwright install chromium
 
 # The real tool this module's from-scratch code stands in for (see
-# Module5_EN.tex Software section and README.md "Known deviations"):
+# Module5_EN.tex Software section and docs/catatan_teknis.md "Known deviations"):
 #   pip install nerfstudio          # https://docs.nerf.studio
 #   # + COLMAP for pose estimation, + a CUDA GPU for training

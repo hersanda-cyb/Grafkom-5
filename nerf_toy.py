@@ -4,15 +4,15 @@ images by making rendering differentiable) at a scale small enough to run
 on a CPU in seconds and to unit-test against finite differences.
 
 No PyTorch / JAX / autograd library anywhere: the backward pass below is
-hand-derived analytically (see code/Module5/README.md for the derivation)
+hand-derived analytically (see docs/catatan_teknis.md for the derivation)
 and verified against numerical (finite-difference) gradients in tests.py.
 This is *in addition to* the real tool (nerfstudio / Instant-NGP), described
 and commanded in Module5_EN.tex's Software section -- see the "Known
-deviations" note in README.md for why full GPU training is not run here.
+deviations" note in docs/catatan_teknis.md for why full GPU training is not run here.
 
 Scene: a small stepped "candi" (temple) silhouette, analytic ground truth,
 inside the cube [-1,1]^3. Reconstructed as a voxel grid of (density, colour)
-via nearest-voxel lookup (not trilinear -- see README) so the backward pass
+via nearest-voxel lookup (not trilinear -- see docs/catatan_teknis.md) so the backward pass
 is a simple scatter-add.
 """
 from __future__ import annotations
@@ -146,7 +146,7 @@ class VoxelGrid:
         # (an "empty" scene) crushes the gradient through softplus'(x) =
         # sigmoid(x) to near zero, and training never escapes it. Starting
         # neutral keeps the gradient signal alive from step 0 (see
-        # README.md "Notes on fixes applied while verifying").
+        # docs/catatan_teknis.md "Notes on fixes applied while verifying").
         self.sigma_raw = np.zeros((resolution, resolution, resolution))
         self.color_raw = rng.normal(0.0, 0.01, size=(resolution, resolution, resolution, 3))
         self.sigma_grad = np.zeros_like(self.sigma_raw)

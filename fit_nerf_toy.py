@@ -7,7 +7,7 @@ Module5_EN.tex's Software section for the real nerfstudio command) --
 matched against nerfstudio's renderer is not possible on this authoring
 host (no GPU/COLMAP pipeline run here); matched against the *analytic*
 ground truth (which generated the training images in the first place) is
-the reconciliation this script performs instead. See README.md.
+the reconciliation this script performs instead. See docs/catatan_teknis.md.
 """
 from __future__ import annotations
 
